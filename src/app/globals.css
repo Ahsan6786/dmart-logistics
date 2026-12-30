@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --surface-secondary: #f7f8fa;
+  --foreground: #172b4d;
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --border-subtle: #e5e7eb;
+  --accent-primary: #2563eb;
+  --accent-primary-hover: #1d4ed8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Enterprise Dark Mode Surface Overrides */
+html.dark,
+html.dark body,
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background-color: #0f1115 !important;
+  color: #f3f4f6 !important;
+  color-scheme: dark;
+}
+
+html.dark [class~="bg-white"],
+html[data-theme="dark"] [class~="bg-white"] {
+  background-color: #16181d !important;
+}
+
+html.dark [class~="bg-[#F7F8FA]"],
+html.dark [class~="bg-[#FAFAFB]"],
+html[data-theme="dark"] [class~="bg-[#F7F8FA]"],
+html[data-theme="dark"] [class~="bg-[#FAFAFB]"] {
+  background-color: #0f1115 !important;
+}
+
+html.dark [class~="bg-[#F3F4F6]"],
+html[data-theme="dark"] [class~="bg-[#F3F4F6]"] {
+  background-color: #1e2128 !important;
+}
+
+html.dark [class~="border-[#E5E7EB]"],
+html.dark [class~="border-[#F3F4F6]"],
+html[data-theme="dark"] [class~="border-[#E5E7EB]"],
+html[data-theme="dark"] [class~="border-[#F3F4F6]"] {
+  border-color: #262932 !important;
+}
+
+html.dark [class~="divide-[#E5E7EB]"] > :not(:last-child),
+html.dark [class~="divide-[#F3F4F6]"] > :not(:last-child),
+html[data-theme="dark"] [class~="divide-[#E5E7EB]"] > :not(:last-child),
+html[data-theme="dark"] [class~="divide-[#F3F4F6]"] > :not(:last-child) {
+  border-color: #262932 !important;
+}
+
+html.dark [class~="text-[#172B4D]"],
+html[data-theme="dark"] [class~="text-[#172B4D]"] {
+  color: #f3f4f6 !important;
+}
+
+html.dark [class~="text-[#4B5563]"],
+html[data-theme="dark"] [class~="text-[#4B5563]"] {
+  color: #d1d5db !important;
+}
+
+html.dark [class~="text-[#6B7280]"],
+html.dark [class~="text-[#9CA3AF]"],
+html[data-theme="dark"] [class~="text-[#6B7280]"],
+html[data-theme="dark"] [class~="text-[#9CA3AF]"] {
+  color: #9ca3af !important;
+}
+
+html.dark [class~="hover:bg-[#F7F8FA]"]:hover,
+html[data-theme="dark"] [class~="hover:bg-[#F7F8FA]"]:hover {
+  background-color: #1e2128 !important;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea,
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #111318 !important;
+  color: #f3f4f6 !important;
+  border-color: #262932 !important;
+}
+
+/* Tabular numbers for enterprise tables, KPIs, and financial figures */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Clean subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f7f8fa;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Hide scrollbar while keeping scroll functional */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Print styles for invoices and reports */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-full {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
